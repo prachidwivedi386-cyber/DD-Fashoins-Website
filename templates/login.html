@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DD Fashions Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <style>
+      body {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+      }
+      .login-shell {
+        width: min(460px, calc(100% - 24px));
+        background: #fff;
+        border-radius: 28px;
+        box-shadow: 0 24px 60px rgba(16,16,16,0.08);
+        padding: 32px 28px;
+      }
+      .brand-wrap {
+        justify-content: center;
+        margin-bottom: 18px;
+      }
+      .login-shell h1 {
+        margin: 0 0 8px;
+        text-align: center;
+        font-size: 2rem;
+      }
+      .subtitle {
+        margin: 0 0 24px;
+        text-align: center;
+        color: #656565;
+      }
+      .login-form {
+        display: grid;
+        gap: 16px;
+      }
+      .otp-box {
+        display: none;
+      }
+      .otp-box.visible {
+        display: grid;
+        gap: 16px;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 28px;
+        transform: translateX(-50%);
+        background: #111;
+        color: #fff;
+        padding: 0.9rem 1.3rem;
+        border-radius: 999px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+        display: none;
+      }
+      .toast.visible {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-shell">
+      <div class="brand-wrap">
+        <div class="brand-mark" aria-label="DD Fashions logo">DD</div>
+        <div>
+          <p class="brand-name">DD Fashions</p>
+        </div>
+      </div>
+      <h1>Welcome back</h1>
+      <p class="subtitle">Sign in with your email or phone number and verify the OTP.</p>
+
+      <form id="loginForm" class="login-form">
+        <label>
+          Email or phone
+          <input type="text" id="contactInput" placeholder="name@example.com or +91..." required />
+        </label>
+
+        <button type="submit" class="primary-btn full-width">Send OTP</button>
+
+        <div id="otpBox" class="otp-box">
+          <label>
+            Enter OTP
+            <input type="text" id="otpInput" maxlength="6" placeholder="6-digit OTP" />
+          </label>
+          <div id="otpTimer" class="helper">OTP expires in 02:00</div>
+          <button type="button" id="verifyBtn" class="primary-btn full-width">Verify & open store</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+      const form = document.getElementById('loginForm');
+      const otpBox = document.getElementById('otpBox');
+      const contactInput = document.getElementById('contactInput');
+      const otpInput = document.getElementById('otpInput');
+      const otpTimer = document.getElementById('otpTimer');
+      const toast = document.getElementById('toast');
+      let otpTimerId;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('visible');
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => toast.classList.remove('visible'), 2600);
+      }
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const contact = contactInput.value.trim();
+        if (!contact) {
+          showToast('Please enter your email or phone number');
+          return;
+        }
+
+        const response = await fetch('/request-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contact }),
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          showToast(result.message || 'Unable to send OTP');
+          return;
+        }
+
+        otpBox.classList.add('visible');
+        clearInterval(otpTimerId);
+        const expiresAt = Date.now() + 120000;
+        otpTimerId = setInterval(() => {
+          const remaining = Math.max(0, expiresAt - Date.now());
+          const seconds = Math.ceil(remaining / 1000);
+          otpTimer.textContent = seconds ? `OTP expires in ${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}` : 'OTP expired. Request a new one.';
+          if (!remaining) clearInterval(otpTimerId);
+        }, 250);
+        showToast('OTP sent. Use the demo code: ' + result.otp);
+      });
+
+      document.getElementById('verifyBtn').addEventListener('click', async () => {
+        const contact = contactInput.value.trim();
+        const otp = otpInput.value.trim();
+        if (!contact || !otp) {
+          showToast('Enter your contact and OTP');
+          return;
+        }
+
+        const response = await fetch('/verify-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contact, otp }),
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          showToast(result.message || 'Verification failed');
+          return;
+        }
+
+        window.location.href = result.redirect || '/';
+      });
+    </script>
+  </body>
+</html>

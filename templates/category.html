@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }} | DD Fashions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body data-category="{{ title }}">
+    <header class="topbar">
+      <div class="container nav">
+        <div class="brand-wrap">
+          <div class="brand-mark" aria-label="DD Fashions logo">DD</div>
+          <div>
+            <p class="brand-name">DD Fashions</p>
+            <span class="brand-tag">Modern Streetwear</span>
+          </div>
+        </div>
+        <nav class="main-nav">
+          <a href="/">Home</a>
+          <a href="/women">Women</a>
+          <a href="/men">Men</a>
+          <a href="/kids">Kids</a>
+          <a href="/footwear">Footwear</a>
+        </nav>
+        <div class="nav-actions">
+          <div class="user-chip">Hi, {{ user_name }}</div>
+          <a class="logout-link" href="/logout">Logout</a>
+          <button class="cart-button" id="cartButton" aria-label="Shopping cart">
+            Cart <span id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="shop" style="padding-top: 48px;">
+      <div class="container section-heading">
+        <div>
+          <p class="eyebrow">Curated picks</p>
+          <h2>{{ title }} Collection</h2>
+        </div>
+      </div>
+
+      <div class="container">
+        {% if products %}
+          <div id="productGrid" class="product-grid">
+            {% for product in products %}
+              <article class="product-card" data-id="{{ product.id }}">
+                <div class="product-image">
+                  <img src="{{ product.image_url }}" alt="{{ product.name }}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=900&q=85';" />
+                </div>
+                <div class="product-info">
+                  <div class="product-meta">
+                    <span>{{ product.category }}</span>
+                    <span>{{ product.stock }} left</span>
+                  </div>
+                  <h3>{{ product.name }}</h3>
+                  <p class="product-description">{{ product.description }}</p>
+                  <div class="product-footer">
+                    <span class="price">₹{{ '{:,.0f}'.format(product.price) }}</span>
+                    <button class="add-btn" data-product-id="{{ product.id }}">Add to cart</button>
+                  </div>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="empty-cart">No products available in this category right now.</p>
+        {% endif %}
+      </div>
+    </main>
+
+    <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart panel">
+      <div class="cart-header">
+        <h3>Your cart</h3>
+        <button id="closeCart" aria-label="Close cart">×</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-summary">
+        <div>
+          <span>Subtotal</span>
+          <strong id="subtotalValue">₹0</strong>
+        </div>
+        <button id="checkoutButton" class="primary-btn full-width">Proceed to checkout</button>
+      </div>
+    </aside>
+
+    <div class="checkout-modal hidden" id="checkoutModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Complete your order</h3>
+          <button id="closeCheckout" aria-label="Close checkout">×</button>
+        </div>
+        <form id="checkoutForm">
+          <div class="form-grid">
+            <label>Full name<input type="text" name="name" placeholder="Enter your full name" required /></label>
+            <label>Email<input type="email" name="email" placeholder="name@example.com" required /></label>
+            <label>Phone<input type="tel" name="phone" placeholder="+91 98765 43210" required /></label>
+            <label>Pincode<input type="text" name="postcode" placeholder="110001" required /></label>
+            <label class="full-width">Address<textarea name="address" rows="3" placeholder="House number, street, landmark" required></textarea></label>
+            <label>City<input type="text" name="city" placeholder="Delhi" required /></label>
+            <label>Delivery date<input type="date" name="delivery_date" id="deliveryDate" required /></label>
+          </div>
+          <div class="checkout-actions">
+            <span id="checkoutTotal">Total: ₹0</span>
+            <button type="submit" class="primary-btn">Place order</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

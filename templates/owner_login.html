@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Owner Login | DD Fashions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <style>
+      body { min-height: 100vh; display: grid; place-items: center; }
+      .owner-shell { width: min(430px, calc(100% - 24px)); background: #fff; border-radius: 24px; padding: 32px; box-shadow: 0 24px 60px rgba(16,16,16,.08); }
+      h1 { margin: 0 0 8px; }
+      .owner-copy { color: var(--muted); margin: 0 0 24px; line-height: 1.6; }
+      form { display: grid; gap: 16px; }
+      .owner-error { min-height: 20px; color: #c62d52; font-size: .9rem; }
+    </style>
+  </head>
+  <body>
+    <main class="owner-shell">
+      <p class="eyebrow">Private area</p>
+      <h1>Owner login</h1>
+      <p class="owner-copy">Buyer orders and login records are visible only after owner verification.</p>
+      <form id="ownerForm">
+        <label>Username<input id="username" required autocomplete="username" /></label>
+        <label>Password<input id="password" type="password" required autocomplete="current-password" /></label>
+        <div id="error" class="owner-error" aria-live="polite"></div>
+        <button class="primary-btn full-width" type="submit">Open owner dashboard</button>
+      </form>
+    </main>
+    <script>
+      document.getElementById('ownerForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const error = document.getElementById('error');
+        const response = await fetch('/owner-auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('username').value,
+            password: document.getElementById('password').value,
+          }),
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          error.textContent = result.message || 'Owner login failed.';
+          return;
+        }
+        window.location.href = result.redirect;
+      });
+    </script>
+  </body>
+</html>

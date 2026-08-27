@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: dd-fashions
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT app:app
+    envVars:
+      - key: DD_FASHIONS_SECRET_KEY
+        generateValue: true
+      - key: DD_FASHIONS_DATABASE_URI
+        value: sqlite:////var/data/dd_fashions.db
+      - key: DD_FASHIONS_AUTH_DATABASE_URI
+        value: sqlite:////var/data/dd_fashions_auth.db
+      - key: DD_FASHIONS_OWNER_USERNAME
+        sync: false
+      - key: DD_FASHIONS_OWNER_PASSWORD
+        sync: false
+    disk:
+      name: dd-fashions-data
+      mountPath: /var/data
+      sizeGB: 1

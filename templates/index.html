@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DD Fashions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="announcement">New season edit is live <span>Free delivery on orders over ₹2,000</span></div>
+      <div class="container nav">
+        <div class="brand-wrap">
+          <div class="brand-mark" aria-label="DD Fashions logo">DD</div>
+          <div>
+            <p class="brand-name">DD Fashions</p>
+            <span class="brand-tag">Modern Streetwear</span>
+          </div>
+        </div>
+        <nav class="main-nav">
+          <a href="/">Home</a>
+          <a href="/footwear">Footwears</a>
+          <a href="#shop">Shop</a>
+          <a href="#collections">Collections</a>
+          <a href="#about">About</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="nav-link" href="/women">Women</a>
+          <a class="nav-link" href="/men">Men</a>
+          <a class="nav-link" href="/kids">Kids</a>
+          <a class="nav-link" href="/footwear">Footwear</a>
+          <div class="user-chip">Hi, {{ user_name }}</div>
+          <a class="logout-link" href="/logout">Logout</a>
+          <button class="cart-button" id="cartButton" aria-label="Shopping cart">
+            Cart <span id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="new">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Drop 02 / 2026</p>
+            <h1>Dress for the life you are building.</h1>
+            <p class="subtitle">
+              Curated pieces for everyday confidence. Discover expressive layers, modern tailoring, and effortless essentials.
+            </p>
+            <div class="hero-actions">
+              <a href="#shop" class="primary-btn">Shop now</a>
+              <a href="#collections" class="secondary-btn">Explore collections</a>
+            </div>
+            <div class="hero-stats">
+              <div>
+                <strong>48h</strong>
+                <span>dispatch promise</span>
+              </div>
+              <div>
+                <strong>Easy</strong>
+                <span>returns & exchanges</span>
+              </div>
+              <div>
+                <strong>Made</strong>
+                <span>for repeat wear</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="visual-card main-card">
+              <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80" alt="Fashion model" />
+            </div>
+            <div class="floating-badge">
+              <span>Trending</span>
+              <strong>Winter Edit</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="collections" id="collections">
+        <div class="container collection-grid">
+          <article class="collection-item dark">
+            <a href="/women" class="collection-link"><span>Women</span><h3>Signature dresses</h3></a>
+          </article>
+          <article class="collection-item light">
+            <a href="/men" class="collection-link"><span>Men</span><h3>Smart casual</h3></a>
+          </article>
+          <article class="collection-item accent">
+            <a href="/kids" class="collection-link"><span>Kids</span><h3>Playful picks</h3></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="shop" id="shop">
+        <div class="container section-heading">
+          <div>
+            <p class="eyebrow">Best sellers</p>
+            <h2>Shop the latest collection</h2>
+          </div>
+          <div class="filter-pills">
+            <button class="pill active" data-filter="All">All</button>
+            <button class="pill" data-filter="Women">Women</button>
+            <button class="pill" data-filter="Men">Men</button>
+            <button class="pill" data-filter="Kids">Kids</button>
+            <button class="pill" data-filter="Footwear">Footwear</button>
+            <button class="pill" data-filter="Accessories">Accessories</button>
+          </div>
+        </div>
+
+        <div class="container">
+          <div id="productGrid" class="product-grid" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart panel">
+      <div class="cart-header">
+        <h3>Your cart</h3>
+        <button id="closeCart" aria-label="Close cart">×</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-summary">
+        <div>
+          <span>Subtotal</span>
+          <strong id="subtotalValue">₹0</strong>
+        </div>
+        <button id="checkoutButton" class="primary-btn full-width">Proceed to checkout</button>
+      </div>
+    </aside>
+
+    <div class="checkout-modal hidden" id="checkoutModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Complete your order</h3>
+          <button id="closeCheckout" aria-label="Close checkout">×</button>
+        </div>
+        <form id="checkoutForm">
+          <div class="form-grid">
+            <label>
+              Full name
+              <input type="text" name="name" placeholder="Enter your full name" required />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" placeholder="name@example.com" required />
+            </label>
+            <label>
+              Phone
+              <input type="tel" name="phone" placeholder="+91 98765 43210" required />
+            </label>
+            <label>
+              Pincode
+              <input type="text" name="postcode" placeholder="110001" required />
+            </label>
+            <label class="full-width">
+              Address
+              <textarea name="address" rows="3" placeholder="House number, street, landmark" required></textarea>
+            </label>
+            <label>
+              City
+              <input type="text" name="city" placeholder="Delhi" required />
+            </label>
+            <label>
+              Delivery date
+              <input type="date" name="delivery_date" id="deliveryDate" required />
+            </label>
+          </div>
+          <div class="checkout-actions">
+            <span id="checkoutTotal">Total: ₹0</span>
+            <button type="submit" class="primary-btn">Place order</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
