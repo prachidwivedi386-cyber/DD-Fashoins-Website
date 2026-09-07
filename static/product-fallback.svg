@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" role="img" aria-label="DD Fashions product image">
+  <rect width="600" height="760" fill="#f6eee8"/>
+  <circle cx="300" cy="180" r="78" fill="#f05243" opacity=".18"/>
+  <path d="M214 250l86-55 86 55 76 122-67 42-28-54v267H233V360l-28 54-67-42z" fill="#282c3f"/>
+  <path d="M233 627h134" stroke="#f05243" stroke-width="12"/>
+  <text x="300" y="694" text-anchor="middle" fill="#282c3f" font-family="Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="5">DD FASHIONS</text>
+  <text x="300" y="725" text-anchor="middle" fill="#756e68" font-family="Arial, sans-serif" font-size="16" letter-spacing="3">STYLE EDIT</text>
+</svg>

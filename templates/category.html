@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v='2') }}" />
   </head>
   <body data-category="{{ title }}">
     <header class="topbar">
@@ -27,7 +27,10 @@
           <a href="/footwear">Footwear</a>
         </nav>
         <div class="nav-actions">
-          <div class="user-chip">Hi, {{ user_name }}</div>
+          <div class="user-chip">
+            <div>Hi, {{ user_name }}</div>
+            {% if login_time %}<div style="font-size: 11px; color: #666; margin-top: 4px;">🕐 {{ login_time }}</div>{% endif %}
+          </div>
           <a class="logout-link" href="/logout">Logout</a>
           <button class="cart-button" id="cartButton" aria-label="Shopping cart">
             Cart <span id="cartCount">0</span>
@@ -39,7 +42,7 @@
     <main class="shop" style="padding-top: 48px;">
       <div class="container section-heading">
         <div>
-          <p class="eyebrow">Curated picks</p>
+          <p class="eyebrow">Curated studio edit</p>
           <h2>{{ title }} Collection</h2>
         </div>
       </div>
@@ -50,7 +53,7 @@
             {% for product in products %}
               <article class="product-card" data-id="{{ product.id }}">
                 <div class="product-image">
-                  <img src="{{ product.image_url }}" alt="{{ product.name }}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=900&q=85';" />
+                  <img src="{{ product.image_url }}" alt="{{ product.name }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='women-catalog.jpg') }}';" />
                 </div>
                 <div class="product-info">
                   <div class="product-meta">
@@ -113,6 +116,6 @@
     </div>
 
     <div class="toast hidden" id="toast"></div>
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='script.js', v='16') }}"></script>
   </body>
 </html>

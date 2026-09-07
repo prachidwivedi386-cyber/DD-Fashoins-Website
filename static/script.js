@@ -15,10 +15,16 @@ const toast = document.getElementById('toast');
 
 const isStorePage = productGrid && cartItems && cartPanel && checkoutModal;
 
+// A real clothing photo is safer than a generic illustration if an image is
+// ever unavailable.
+const fallbackImage = '/static/women-catalog.jpg';
+
 const money = (value) => `₹${Number(value).toLocaleString('en-IN')}`;
 
 async function fetchProducts() {
-  const response = await fetch('/api/products');
+  const category = document.body.dataset.category;
+  const endpoint = category ? `/api/products?category=${encodeURIComponent(category)}` : '/api/products';
+  const response = await fetch(endpoint);
   const products = await response.json();
   state.products = products;
   renderProducts();
@@ -32,17 +38,16 @@ function renderProducts() {
   productGrid.innerHTML = filtered.map((product) => `
     <article class="product-card" data-id="${product.id}">
       <div class="product-image">
-        <img src="${product.image_url}" alt="${product.name}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=900&q=85';" />
+        <span class="product-badge">New</span>
+        <button class="wish-button" type="button" aria-label="Save ${product.name}">♡</button>
+        <img src="${product.image_url}" alt="${product.name}" onerror="this.onerror=null;this.src='${fallbackImage}';" />
       </div>
       <div class="product-info">
-        <div class="product-meta">
-          <span>${product.category}</span>
-          <span>${product.stock} left</span>
-        </div>
         <h3>${product.name}</h3>
         <p class="product-description">${product.description}</p>
+        <div class="product-rating"><span>4.${(product.id % 5) + 3} ★</span><small>${product.stock + 14} ratings</small></div>
         <div class="product-footer">
-          <span class="price">${money(product.price)}</span>
+          <span class="price">${money(product.price)} <del>${money(Math.round(product.price * 1.35))}</del> <em>${25 + (product.id % 20)}% OFF</em></span>
           <button class="add-btn" data-product-id="${product.id}">Add to cart</button>
         </div>
       </div>
@@ -92,7 +97,7 @@ function renderCart() {
 
   cartItems.innerHTML = state.cart.map((item) => `
     <div class="cart-item">
-      <img src="${item.image_url}" alt="${item.name}" />
+      <img src="${item.image_url}" alt="${item.name}" onerror="this.onerror=null;this.src='${fallbackImage}';" />
       <div>
         <h4>${item.name}</h4>
         <div class="item-meta">${item.category}</div>
