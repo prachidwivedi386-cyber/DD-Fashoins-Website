@@ -105,7 +105,8 @@
               <tr>
                 <th>Name</th>
                 <th>Contact</th>
-                <th>Last login</th>
+                <th>Current Login</th>
+                <th>Last Login</th>
               </tr>
             </thead>
             <tbody>
@@ -113,7 +114,8 @@
                 <tr>
                   <td>{{ user.name }}</td>
                   <td>{{ user.email or user.phone }}</td>
-                  <td>{{ user.last_login_at.strftime('%d %b %Y %H:%M') if user.last_login_at else 'Never' }}</td>
+                  <td>{{ user.current_login_at_ist }}</td>
+                  <td>{{ user.last_login_at_ist }}</td>
                 </tr>
               {% endfor %}
             </tbody>
