@@ -16,8 +16,10 @@ app.config["SQLALCHEMY_BINDS"] = {
     "auth": os.environ.get("DD_FASHIONS_AUTH_DATABASE_URI", "sqlite:///dd_fashions_auth.db")
 }
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
-app.config["OWNER_USERNAME"] = os.environ.get("DD_FASHIONS_OWNER_USERNAME", "Rakesh")
-app.config["OWNER_PASSWORD"] = os.environ.get("DD_FASHIONS_OWNER_PASSWORD", "Durga@1234")
+# Render may create these variables with blank values. A blank value should not
+# lock the owner out; it falls back to the documented initial credentials.
+app.config["OWNER_USERNAME"] = os.environ.get("DD_FASHIONS_OWNER_USERNAME", "").strip() or "Rakesh"
+app.config["OWNER_PASSWORD"] = os.environ.get("DD_FASHIONS_OWNER_PASSWORD", "") or "Durga@1234"
 app.config["OTP_VALIDITY_SECONDS"] = 120
 
 db = SQLAlchemy(app)
